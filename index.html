@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng kết kiến thức IT103A – HTML5 &amp; CSS3</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --bg-card: rgba(15, 23, 42, 0.04);
+      --bg-code: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --accent: #0284c7;
+      --accent-line: rgba(2, 132, 199, 0.35);
+      --border: rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+      background: rgba(253, 251, 247, 0.95);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: var(--accent);
+      color: #0369a1;
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #f3efe6 0%, #e8eff5 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      background: var(--bg);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      padding: 52px 68px;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlide 0.28s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Canva-style orange wave SVG */
+    .wave-bg {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 0;
+    }
+
+    .wave-tr {
+      top: -40px;
+      right: -40px;
+      width: 540px;
+      height: 540px;
+    }
+
+    .wave-bl {
+      bottom: -60px;
+      left: -60px;
+      width: 500px;
+      height: 500px;
+    }
+
+    .glow-tr {
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(240, 84, 43, 0.28), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.1);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .slide-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -0.6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cover Slide */
+    .slide.cover {
+      justify-content: center;
+      padding: 64px 76px;
+    }
+
+    .slide.cover h1 {
+      font-size: 58px;
+      margin: 14px 0 22px;
+      max-width: 880px;
+    }
+
+    .cover-sub {
+      font-size: 24px;
+      color: var(--text-muted);
+      max-width: 780px;
+      line-height: 1.5;
+    }
+
+    /* Layouts */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Canva Numbered Column (01, 02, 03...) */
+    .col-item {
+      border-left: 3px solid var(--accent);
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 0 14px 14px 0;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .col-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .col-desc {
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Canva Agenda List */
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agenda-row {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .agenda-row:last-child {
+      border-bottom: none;
+    }
+
+    .agenda-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 42px;
+    }
+
+    .agenda-text {
+      font-size: 19px;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    /* Bullets */
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 19.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    ul.bullets li strong {
+      color: #0f172a;
+    }
+
+    ul.bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Code Block */
+    pre.code {
+      background: var(--bg-code);
+      color: #f8fafc;
+      padding: 22px 24px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: auto;
+      border: 1px solid rgba(15, 23, 42, 0.2);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    .code .kw { color: #fb923c; }
+    .code .attr { color: #38bdf8; }
+    .code .str { color: #34d399; }
+    .code .com { color: #94a3b8; font-style: italic; }
+
+    code.inline {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.9em;
+      font-weight: 700;
+    }
+
+    /* Table */
+    table.cheat {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+    }
+
+    table.cheat th {
+      text-align: left;
+      padding: 14px 18px;
+      font-weight: 800;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-line);
+    }
+
+    table.cheat td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--accent-line);
+      color: var(--text-muted);
+    }
+
+    table.cheat td strong {
+      color: #0f172a;
+    }
+
+    /* Box Model Visual */
+    .box-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(240, 84, 43, 0.12);
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffb4a1;
+    }
+
+    .box-border {
+      width: 100%;
+      background: rgba(56, 189, 248, 0.12);
+      border: 3px solid #38bdf8;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 8px;
+      text-align: center;
+      color: #7dd3fc;
+    }
+
+    .box-padding {
+      background: rgba(52, 211, 153, 0.12);
+      border: 2px dashed #34d399;
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 8px;
+      color: #6ee7b7;
+    }
+
+    .box-content {
+      background: var(--bg);
+      border: 2px solid #0f172a;
+      border-radius: 4px;
+      padding: 14px;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-panel {
+      position: fixed;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, 92vw);
+      background: rgba(18, 0, 11, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.2);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      border-radius: 14px;
+      padding: 18px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+      z-index: 20;
+    }
+
+    .notes-panel.open {
+      display: block;
+    }
+
+    .notes-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .notes-text {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">Tổng kết kiến thức HTML5 &amp; CSS3</div>
+    <div class="controls">
+      <button class="btn" id="prevBtn" title="Slide trước (←)">◀ Trước</button>
+      <span id="counter" style="min-width: 56px; text-align: center; font-weight: 700; color:#0f172a;">1 / 14</span>
+      <button class="btn" id="nextBtn" title="Slide tiếp (→)">Tiếp ▶</button>
+      <button class="btn" id="notesBtn" title="Bật/tắt Speaker Notes (N)">📝 Notes (N)</button>
+      <button class="btn" id="fsBtn" title="Toàn màn hình (F)">⛶</button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover active" data-notes="Chào mừng thầy/cô và các bạn đến với bài tổng kết kiến thức môn IT103A. Trong 12 phút hôm nay, chúng ta sẽ hệ thống hóa lại toàn bộ 13 buổi học từ HTML nền tảng đến CSS Flexbox và Responsive. Mục tiêu là giúp các bạn nắm chắc bản chất để ôn thi hiệu quả và áp dụng làm web thực tế.">
+      <div class="glow-tr"></div>
+      <div class="pill" style="align-self: flex-start;">Tổng kết môn học • IT103A</div>
+      <h1>Lập trình Web cơ bản:<br>HTML &amp; CSS</h1>
+      <p class="cover-sub">Hệ thống hóa kiến thức cốt lõi từ cấu trúc DOM đến giao diện Responsive.</p>
+    </section>
+
+    <!-- SLIDE 2: ROADMAP -->
+    <section class="slide" data-notes="Môn IT103A gồm 13 buổi được chia làm 5 chặng rõ ràng. Chặng 1 xây dựng tư duy về trình duyệt và thẻ HTML cơ bản. Chặng 2 và 3 đi sâu vào Form ngữ nghĩa và CSS cơ bản. Chặng 4 và 5 là trọng tâm bố cục hiện đại với Flexbox và Responsive trên mọi màn hình.">
+      <div class="slide-header">
+        <span class="pill">Tổng quan • Roadmap</span>
+        <span class="slide-num">02 / 14</span>
+      </div>
+      <h1>Bức tranh tổng quan 13 buổi học</h1>
+      <div class="content-area">
+        <div class="grid-5">
+          <div class="col-item">
+            <div class="col-num">01</div>
+            <div class="col-title">Nền tảng</div>
+            <div class="col-desc">Buổi 1–3: Định hướng, HTML nền tảng, trang web đầu tiên.</div>
+          </div>
+          <div class="col-item">
+            <div class="col-num">02</div>
+            <div class="col-title">Ngữ nghĩa</div>
+            <div class="col-desc">Buổi 4–5: Form, Semantic HTML &amp; thực hành biểu mẫu.</div>
+          </div>
+          <div class="col-item">
+            <div class="col-num">03</div>
+            <div class="col-title">Giao diện</div>
+            <div class="col-desc">Buổi 6–9: CSS cơ bản, UI Components, Box Model &amp; vị trí.</div>
+          </div>
+          <div class="col-item">
+            <div class="col-num">04</div>
+            <div class="col-title">Bố cục</div>
+            <div class="col-desc">Buổi 10–11: Flexbox 1 chiều &amp; thực hành chia cột.</div>
+          </div>
+          <div class="col-item">
+            <div class="col-num">05</div>
+            <div class="col-title">Đa thiết bị</div>
+            <div class="col-desc">Buổi 12–13: Responsive, Media Queries &amp; Mobile-first.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: BROWSER & DOM -->
+    <section class="slide" data-notes="Ở buổi 1 và 2, ta hiểu cách trình duyệt hoạt động: nhận HTML từ máy chủ, ghép quy tắc CSS, dựng cây DOM rồi vẽ lên màn hình. Hai thẻ meta quan trọng trong head là charset UTF-8 để hiển thị đúng tiếng Việt và viewport để trang không bị thu nhỏ trên điện thoại.">
+      <div class="slide-header">
+        <span class="pill">Khối 1 • Buổi 1–3</span>
+        <span class="slide-num">03 / 14</span>
+      </div>
+      <h1>Trình duyệt, Cây DOM &amp; Cấu trúc chuẩn</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong>Cây DOM:</strong> Trình duyệt biến HTML thành cây phần tử cha–con.</li>
+            <li><strong><code class="inline">&lt;head&gt;</code>:</strong> Chứa metadata (<code class="inline">title</code>, <code class="inline">charset</code>, <code class="inline">viewport</code>).</li>
+            <li><strong><code class="inline">&lt;body&gt;</code>:</strong> Chứa toàn bộ nội dung hiển thị trên màn hình.</li>
+            <li><strong>DevTools (F12):</strong> Kiểm tra Elements và Styles trực tiếp.</li>
+          </ul>
+          <pre class="code"><span class="kw">&lt;!doctype html&gt;</span>
+<span class="kw">&lt;html</span> <span class="attr">lang</span>=<span class="str">"vi"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;head&gt;</span>
+  <span class="kw">&lt;meta</span> <span class="attr">charset</span>=<span class="str">"UTF-8"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width, initial-scale=1"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;title&gt;</span>Trang đầu tiên<span class="kw">&lt;/title&gt;</span>
+<span class="kw">&lt;/head&gt;</span>
+<span class="kw">&lt;body&gt;</span>
+  <span class="kw">&lt;h1&gt;</span>Xin chào IT103A<span class="kw">&lt;/h1&gt;</span>
+<span class="kw">&lt;/body&gt;</span>
+<span class="kw">&lt;/html&gt;</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SEMANTIC HTML -->
+    <section class="slide" data-notes="HTML không chỉ để hiển thị chữ mà còn mang ngữ nghĩa. Thay vì dùng toàn thẻ div, ta dùng header, main, section, footer để trình duyệt, công cụ tìm kiếm (SEO) và trình đọc màn hình hiểu đúng cấu trúc trang. Cấp tiêu đề h1 đến h6 cũng cần đi theo thứ bậc như mục lục sách.">
+      <div class="slide-header">
+        <span class="pill">Khối 2 • Buổi 2–4</span>
+        <span class="slide-num">04 / 14</span>
+      </div>
+      <h1>HTML Nền tảng &amp; Thẻ Ngữ nghĩa</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong>Heading (<code class="inline">h1</code>–<code class="inline">h6</code>):</strong> Phân cấp nội dung như mục lục sách.</li>
+            <li><strong><code class="inline">div</code>:</strong> Hộp gom nhóm chung khi không có thẻ ngữ nghĩa.</li>
+            <li><strong>Semantic:</strong> <code class="inline">header</code>, <code class="inline">nav</code>, <code class="inline">main</code>, <code class="inline">section</code>, <code class="inline">footer</code>.</li>
+            <li><strong>Lợi ích:</strong> Tốt cho SEO, Accessibility và dễ bảo trì code.</li>
+          </ul>
+          <pre class="code"><span class="kw">&lt;header&gt;</span>
+  <span class="kw">&lt;h1&gt;</span>Thực đơn quán<span class="kw">&lt;/h1&gt;</span>
+<span class="kw">&lt;/header&gt;</span>
+<span class="kw">&lt;main&gt;</span>
+  <span class="kw">&lt;section&gt;</span>
+    <span class="kw">&lt;h2&gt;</span>Nước uống<span class="kw">&lt;/h2&gt;</span>
+    <span class="kw">&lt;h3&gt;</span>Trà đào<span class="kw">&lt;/h3&gt;</span>
+    <span class="kw">&lt;p&gt;</span>Giá: 35.000đ<span class="kw">&lt;/p&gt;</span>
+  <span class="kw">&lt;/section&gt;</span>
+<span class="kw">&lt;/main&gt;</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FORMS -->
+    <section class="slide" data-notes="Buổi 4 và 5 tập trung vào biểu mẫu (Form) — cầu nối thu thập dữ liệu từ người dùng. Điểm quan trọng nhất là luôn gắn label với input qua cặp for và id để tăng vùng bấm và hỗ trợ người dùng. Ngoài ra cần chọn đúng type như email, number, password và dùng thuộc tính required để kiểm tra cơ bản.">
+      <div class="slide-header">
+        <span class="pill">Khối 3 • Buổi 4–5</span>
+        <span class="slide-num">05 / 14</span>
+      </div>
+      <h1>Form &amp; Biểu mẫu tương tác</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong><code class="inline">&lt;form&gt;</code>:</strong> Bao bọc các trường nhập liệu và nút gửi.</li>
+            <li><strong><code class="inline">&lt;label for="id"&gt;</code>:</strong> Liên kết nhãn với ô nhập, tăng trải nghiệm UX.</li>
+            <li><strong><code class="inline">&lt;input type="..."&gt;</code>:</strong> Phân loại dữ liệu (<code class="inline">text</code>, <code class="inline">email</code>, <code class="inline">password</code>).</li>
+            <li><strong>Validation:</strong> Dùng <code class="inline">required</code>, <code class="inline">minlength</code> để ràng buộc đầu vào.</li>
+          </ul>
+          <pre class="code"><span class="kw">&lt;form&gt;</span>
+  <span class="kw">&lt;label</span> <span class="attr">for</span>=<span class="str">"email"</span><span class="kw">&gt;</span>Email:<span class="kw">&lt;/label&gt;</span>
+  <span class="kw">&lt;input</span> <span class="attr">id</span>=<span class="str">"email"</span> <span class="attr">type</span>=<span class="str">"email"</span> <span class="attr">required</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;button</span> <span class="attr">type</span>=<span class="str">"submit"</span><span class="kw">&gt;</span>Đăng ký<span class="kw">&lt;/button&gt;</span>
+<span class="kw">&lt;/form&gt;</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CSS BASICS & SPECIFICITY -->
+    <section class="slide" data-notes="Sang buổi 6, chúng ta học CSS để trang trí và định hình giao diện. Một quy tắc CSS gồm Selector (chọn ai) và Declaration (làm gì). Khi nhiều quy tắc cùng nhắm vào một thẻ, trình duyệt quyết định dựa trên độ ưu tiên (Specificity): Inline style mạnh nhất, sau đó đến ID, Class và cuối cùng là thẻ Tag.">
+      <div class="slide-header">
+        <span class="pill">Khối 4 • Buổi 6–7</span>
+        <span class="slide-num">06 / 14</span>
+      </div>
+      <h1>CSS Cơ bản &amp; Độ ưu tiên (Specificity)</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="agenda-list">
+            <div class="agenda-row">
+              <div class="agenda-num">01</div>
+              <div class="agenda-text"><strong>Inline CSS:</strong> <code class="inline">style="..."</code> (1000 điểm)</div>
+            </div>
+            <div class="agenda-row">
+              <div class="agenda-num">02</div>
+              <div class="agenda-text"><strong>ID Selector:</strong> <code class="inline">#header</code> (100 điểm)</div>
+            </div>
+            <div class="agenda-row">
+              <div class="agenda-num">03</div>
+              <div class="agenda-text"><strong>Class / Pseudo:</strong> <code class="inline">.btn</code>, <code class="inline">:hover</code> (10 điểm)</div>
+            </div>
+            <div class="agenda-row">
+              <div class="agenda-num">04</div>
+              <div class="agenda-text"><strong>Tag Selector:</strong> <code class="inline">p</code>, <code class="inline">h1</code> (1 điểm)</div>
+            </div>
+          </div>
+          <pre class="code"><span class="com">/* Tag: 1 điểm */</span>
+<span class="kw">button</span> { <span class="attr">background</span>: gray; }
+
+<span class="com">/* Class: 10 điểm (Thắng!) */</span>
+<span class="kw">.btn-primary</span> { <span class="attr">background</span>: #f0542b; }
+
+<span class="com">/* Pseudo-class tương tác */</span>
+<span class="kw">.btn-primary:hover</span> { <span class="attr">opacity</span>: 0.9; }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: UI COMPONENTS -->
+    <section class="slide" data-notes="Buổi 7 giúp biến các thẻ thô thành thành phần giao diện đẹp mắt như Card, Button, Badge. Chúng ta kết hợp màu sắc hài hòa, font chữ dễ đọc, bo góc border-radius và hiệu ứng chuyển mượt với transition khi người dùng rê chuột (:hover) hoặc bấm vào (:focus).">
+      <div class="slide-header">
+        <span class="pill">Khối 5 • Buổi 7</span>
+        <span class="slide-num">07 / 14</span>
+      </div>
+      <h1>Thành phần giao diện &amp; Trạng thái</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong>Typography:</strong> Chọn <code class="inline">font-family</code>, <code class="inline">line-height: 1.5</code> dễ đọc.</li>
+            <li><strong>Màu sắc:</strong> Dùng mã Hex/RGB với độ tương phản tốt.</li>
+            <li><strong>Thẩm mỹ:</strong> <code class="inline">border-radius</code> bo góc, <code class="inline">box-shadow</code> tạo chiều sâu.</li>
+            <li><strong>Trạng thái:</strong> <code class="inline">:hover</code>, <code class="inline">:focus</code> kết hợp <code class="inline">transition</code>.</li>
+          </ul>
+          <pre class="code"><span class="kw">.btn</span> {
+  <span class="attr">padding</span>: 12px 24px;
+  <span class="attr">border-radius</span>: 10px;
+  <span class="attr">transition</span>: transform 0.2s;
+}
+<span class="kw">.btn:hover</span> { <span class="attr">transform</span>: translateY(-2px); }
+<span class="kw">.btn:focus</span> { <span class="attr">outline</span>: 3px solid #38bdf8; }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BOX MODEL -->
+    <section class="slide" data-notes="Buổi 8 và 9 là nền tảng quan trọng nhất của CSS: Box Model. Mọi phần tử HTML đều là một cái hộp gồm 4 lớp từ trong ra ngoài: Content, Padding, Border và Margin. Luôn nhớ đặt box-sizing: border-box để kích thước hộp không bị phình to khi thêm padding hay border.">
+      <div class="slide-header">
+        <span class="pill">Khối 6 • Buổi 8–9</span>
+        <span class="slide-num">08 / 14</span>
+      </div>
+      <h1>Box Model &amp; Vị trí (Position)</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong>4 lớp hộp:</strong> Content → Padding → Border → Margin.</li>
+            <li><strong><code class="inline">box-sizing: border-box</code>:</strong> Giữ nguyên kích thước tổng khi thêm padding.</li>
+            <li><strong><code class="inline">relative</code>:</strong> Dịch chuyển tương đối so với vị trí gốc.</li>
+            <li><strong><code class="inline">absolute</code> / <code class="inline">fixed</code>:</strong> Định vị theo thẻ cha hoặc khung nhìn.</li>
+          </ul>
+          <div class="box-visual">
+            Margin (Khoảng cách ngoài)
+            <div class="box-border">
+              Border (Viền)
+              <div class="box-padding">
+                Padding (Đệm trong)
+                <div class="box-content">Content (Nội dung)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: FLEXBOX -->
+    <section class="slide" data-notes="Buổi 10 và 11 giới thiệu Flexbox — công cụ chia bố cục 1 chiều mạnh mẽ nhất. Chỉ cần đặt display: flex ở thẻ cha, ta dễ dàng căn chỉnh các thẻ con theo trục chính bằng justify-content và trục phụ bằng align-items. Thuộc tính gap giúp tạo khoảng cách đều giữa các phần tử mà không cần margin phức tạp.">
+      <div class="slide-header">
+        <span class="pill">Khối 7 • Buổi 10–11</span>
+        <span class="slide-num">09 / 14</span>
+      </div>
+      <h1>Flexbox: Bố cục 1 chiều hiện đại</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong><code class="inline">display: flex</code>:</strong> Kích hoạt Flexbox trên thẻ cha.</li>
+            <li><strong><code class="inline">flex-direction</code>:</strong> Chọn hướng <code class="inline">row</code> (ngang) hoặc <code class="inline">column</code> (dọc).</li>
+            <li><strong><code class="inline">justify-content</code>:</strong> Căn chỉnh theo <strong>trục chính</strong>.</li>
+            <li><strong><code class="inline">align-items</code>:</strong> Căn chỉnh theo <strong>trục phụ</strong>.</li>
+            <li><strong><code class="inline">gap</code> &amp; <code class="inline">flex-wrap</code>:</strong> Tạo khoảng cách và tự xuống dòng.</li>
+          </ul>
+          <pre class="code"><span class="kw">.navbar</span> {
+  <span class="attr">display</span>: flex;
+  <span class="attr">justify-content</span>: space-between;
+  <span class="attr">align-items</span>: center;
+  <span class="attr">gap</span>: 16px;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: RESPONSIVE -->
+    <section class="slide" data-notes="Hai buổi cuối 12 và 13 giải quyết bài toán đa thiết bị. Với tư duy Mobile-first, ta thiết kế giao diện dọc cho màn hình nhỏ trước, sau đó dùng @media (min-width: 640px) để chuyển sang bố cục ngang trên màn hình lớn. Đừng quên đặt min-height 44px cho nút bấm để dễ chạm trên điện thoại.">
+      <div class="slide-header">
+        <span class="pill">Khối 8 • Buổi 12–13</span>
+        <span class="slide-num">10 / 14</span>
+      </div>
+      <h1>Responsive Web Design (Đa thiết bị)</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <ul class="bullets">
+            <li><strong>Mobile-first:</strong> Viết CSS cho màn hình nhỏ trước, mở rộng sau.</li>
+            <li><strong><code class="inline">@media (min-width: ...)</code>:</strong> Đổi bố cục tại các điểm gãy.</li>
+            <li><strong>Touch target:</strong> Nút bấm cần <code class="inline">min-height: 44px</code> để dễ chạm.</li>
+            <li><strong>Đơn vị linh hoạt:</strong> Ưu tiên <code class="inline">%</code>, <code class="inline">rem</code>, <code class="inline">vw</code> thay vì <code class="inline">px</code> cứng.</li>
+          </ul>
+          <pre class="code"><span class="com">/* Mặc định (Mobile): xếp dọc */</span>
+<span class="kw">main</span> {
+  <span class="attr">display</span>: flex;
+  <span class="attr">flex-direction</span>: column;
+  <span class="attr">gap</span>: 10px;
+}
+<span class="com">/* Tablet/Desktop: xếp ngang */</span>
+<span class="kw">@media (min-width: 640px)</span> {
+  <span class="kw">main</span> { <span class="attr">flex-direction</span>: row; }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: CHEAT SHEET -->
+    <section class="slide" data-notes="Đây là bảng Cheat Sheet tổng hợp 4 cặp khái niệm dễ nhầm lẫn nhất khi đi thi vấn đáp và trắc nghiệm. Các bạn đặc biệt chú ý sự khác biệt giữa Margin và Padding, cũng như trục chính của justify-content so với trục phụ của align-items.">
+      <div class="slide-header">
+        <span class="pill">Ôn thi • Cheat Sheet</span>
+        <span class="slide-num">11 / 14</span>
+      </div>
+      <h1>Bảng so sánh các khái niệm dễ nhầm lẫn</h1>
+      <div class="content-area">
+        <table class="cheat">
+          <thead>
+            <tr>
+              <th>Cặp khái niệm</th>
+              <th>Khái niệm A</th>
+              <th>Khái niệm B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Margin vs Padding</strong></td>
+              <td>Khoảng cách <strong>bên ngoài</strong> viền (đẩy thẻ khác)</td>
+              <td>Khoảng đệm <strong>bên trong</strong> viền (đẩy nội dung)</td>
+            </tr>
+            <tr>
+              <td><strong>Class vs ID</strong></td>
+              <td>Dùng lại nhiều lần (<code class="inline">.card</code>), 10 điểm</td>
+              <td>Duy nhất 1 phần tử (<code class="inline">#top</code>), 100 điểm</td>
+            </tr>
+            <tr>
+              <td><strong>justify vs align</strong></td>
+              <td><code class="inline">justify-content</code>: căn theo trục chính</td>
+              <td><code class="inline">align-items</code>: căn theo trục phụ</td>
+            </tr>
+            <tr>
+              <td><strong>HTML vs DOM</strong></td>
+              <td>File mã nguồn tĩnh bạn viết</td>
+              <td>Cây phần tử sống do trình duyệt dựng lên</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: COMMON MISTAKES -->
+    <section class="slide" data-notes="Khi làm bài thi thực hành hoặc dự án thật, sinh viên thường mắc 4 lỗi này: quên box-sizing làm vỡ layout, thiếu thẻ viewport khiến web bị thu nhỏ trên mobile, lạm dụng thẻ div thay vì semantic, và dùng position absolute để chia cột thay vì Flexbox. Tránh được 4 bẫy này sẽ giúp code sạch và ổn định hơn rất nhiều.">
+      <div class="slide-header">
+        <span class="pill">Cảnh báo • Bẫy đi thi</span>
+        <span class="slide-num">12 / 14</span>
+      </div>
+      <h1>4 Lỗi sai phổ biến &amp; Cách né</h1>
+      <div class="content-area">
+        <div class="grid-2">
+          <div class="col-item">
+            <div class="col-num">❌</div>
+            <div class="col-title">Lỗi thường gặp</div>
+            <ul class="bullets" style="margin-top:8px;">
+              <li>Quên <code class="inline">box-sizing: border-box</code> làm tràn khung.</li>
+              <li>Thiếu <code class="inline">meta viewport</code> hoặc <code class="inline">UTF-8</code>.</li>
+              <li>Dùng <code class="inline">position: absolute</code> để chia cột.</li>
+              <li>Nhồi toàn bộ bằng thẻ <code class="inline">&lt;div&gt;</code>.</li>
+            </ul>
+          </div>
+          <div class="col-item">
+            <div class="col-num">✅</div>
+            <div class="col-title">Cách khắc phục chuẩn</div>
+            <ul class="bullets" style="margin-top:8px;">
+              <li>Đặt <code class="inline">* { box-sizing: border-box; }</code> đầu CSS.</li>
+              <li>Luôn dùng khung HTML5 chuẩn ngay từ đầu.</li>
+              <li>Dùng <strong>Flexbox</strong> để chia bố cục.</li>
+              <li>Ưu tiên <code class="inline">header</code>, <code class="inline">main</code>, <code class="inline">section</code>, <code class="inline">footer</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: REAL WORLD -->
+    <section class="slide" data-notes="Học xong IT103A, các bạn đã đủ nền tảng để tự tay xây dựng Landing Page, trang Portfolio cá nhân hoặc giao diện Form đăng ký chuyên nghiệp. Đây cũng là bước đệm bắt buộc trước khi học tiếp JavaScript, các framework như React/Vue, hay thiết kế UI/UX.">
+      <div class="slide-header">
+        <span class="pill">Ứng dụng thực tế</span>
+        <span class="slide-num">13 / 14</span>
+      </div>
+      <h1>Học xong IT103A làm được gì?</h1>
+      <div class="content-area">
+        <div class="grid-3">
+          <div class="col-item">
+            <div class="col-num">01</div>
+            <div class="col-title">Sản phẩm thực tế</div>
+            <div class="col-desc">Landing Page giới thiệu sản phẩm, Portfolio cá nhân Responsive, Form chuẩn UX.</div>
+          </div>
+          <div class="col-item">
+            <div class="col-num">02</div>
+            <div class="col-title">Môn học tiếp theo</div>
+            <div class="col-desc">JavaScript &amp; thao tác DOM động, React / Vue, thiết kế UI/UX &amp; Tailwind CSS.</div>
+          </div>
+          <div class="col-item">
+            <div class="col-num">03</div>
+            <div class="col-title">Kỹ năng đi kèm</div>
+            <div class="col-desc">Đọc hiểu &amp; debug bằng DevTools, tư duy Mobile-first, viết code chuẩn ngữ nghĩa.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: THANK YOU -->
+    <section class="slide cover" style="background:#fdfbf7; color:#0f172a; align-items:center; text-align:center;" data-notes="Cảm ơn thầy/cô và các bạn đã lắng nghe bài tổng kết môn IT103A. Mời mọi người đặt câu hỏi!">
+      <div class="glow-tr"></div>
+      <div class="pill" style="color:#0284c7;">IT103A • Q&amp;A</div>
+      <h1 style="font-size:64px; margin:18px 0; color:#0f172a;">Thank you for listening!</h1>
+      <p class="cover-sub" style="text-align:center; color:#334155;">Cảm ơn thầy/cô và các bạn đã theo dõi. Mời mọi người đặt câu hỏi!</p>
+    </section>
+
+  </main>
+
+  <div class="notes-panel" id="notesPanel">
+    <div class="notes-label">Speaker Notes</div>
+    <div class="notes-text" id="notesText"></div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width: 7.14%;"></div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
+    const notesBtn = document.getElementById('notesBtn');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesText = document.getElementById('notesText');
+    const fsBtn = document.getElementById('fsBtn');
+
+    let current = 0;
+
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides[current].classList.add('active');
+
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notesText.textContent = slides[current].dataset.notes || '';
+    }
+
+    prevBtn.onclick = () => showSlide(current - 1);
+    nextBtn.onclick = () => showSlide(current + 1);
+
+    notesBtn.onclick = () => {
+      notesPanel.classList.toggle('open');
+      notesBtn.classList.toggle('active');
+    };
+
+    fsBtn.onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key.toLowerCase() === 'n') {
+        notesBtn.click();
+      } else if (e.key.toLowerCase() === 'f') {
+        fsBtn.click();
+      }
+    });
+
+    // Inject Canva-style decorative wave SVG into each slide
+    const wavePaths = Array.from({ length: 16 }, (_, i) => {
+      const o = i * 14;
+      return `<path d="M ${-40 + o} 520 C ${120 + o} 340, ${260 - o} 220, ${520} ${-40 + o}" fill="none" stroke="rgba(255,92,51,0.22)" stroke-width="1.2"/>`;
+    }).join('');
+    slides.forEach((s, idx) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 500 500');
+      svg.setAttribute('class', idx % 2 === 0 ? 'wave-bg wave-tr' : 'wave-bg wave-bl');
+      svg.innerHTML = wavePaths;
+      s.prepend(svg);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
